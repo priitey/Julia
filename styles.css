@@ -1,0 +1,92 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    width: 100%;
+}
+
+main {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px;
+}
+
+#puzzle {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    touch-action: none;
+}
+
+.puzzle-piece {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-image: url("images/funny-horse-cropped.jpg");
+    background-size: 400px 400px;
+    background-repeat: no-repeat;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.puzzle-piece.dragging {
+    cursor: grabbing;
+    z-index: 10;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+#p1 { background-position: 0 0; }             /* top-left */
+#p2 { background-position: -200px 0; }        /* top-right */
+#p3 { background-position: 0 -200px; }        /* bottom-left */
+#p4 { background-position: -200px -200px; }   /* bottom-right */
+
+#poster {
+    display: none;
+    text-align: center;
+}
+
+#poster.revealed {
+    display: block;
+}
+
+#poster img {
+    width: 400px;
+    height: auto;
+}
+
+.horse {
+    display: none;
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    aspect-ratio: 1/1;
+    width: 100px;
+    height: 100px;
+    transition: transform 0.5s ease-in;
+}
+
+.horse img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    pointer-events: none;
+    transform: scale(2);
+    transition: transform 0.5s ease-in;
+}
+
+.horse:hover {
+    cursor: pointer;
+    transform: scale(3);
+    z-index: 1;
+}
