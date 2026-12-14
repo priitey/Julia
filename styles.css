@@ -25,6 +25,10 @@ main {
     padding: 24px;
 }
 
+a {
+    color: inherit;
+}
+
 h1 {
     position: fixed;
     margin: 0;
@@ -55,6 +59,10 @@ h1 {
     animation: pulse 2s infinite;
     animation: flicker 3s infinite;
     animation: rainbow 6s linear infinite;
+    @media screen and (max-width: 800px) {
+        font-size: 45px;
+        position: static;
+    }
 }
 h1:nth-of-type(2) {
     grid-column: 2 / span 4;
@@ -62,6 +70,8 @@ h1:nth-of-type(2) {
 }
 
 #scroll {
+    font-size: 18px;
+    line-height: 1.5;
     z-index: 2;
     grid-column: 7;
     grid-row: 1;
@@ -72,6 +82,20 @@ h1:nth-of-type(2) {
     background-repeat: no-repeat;
     background-position: 50% 50%;
     padding: 150px 100px 0px 100px;
+    color: rgb(0, 255, 50);
+    text-shadow:
+        0 0 34px #ff1ff8,
+        0 0 40px #ff1ff8,
+        0 0 20px #ff1ff8,
+        0 0 5px #1228ce,
+        0 0 31px #1228ce,
+        0 0 12px #1228ce;
+        @media screen and (max-width: 800px) {
+            font-size: 14px;
+            width: 300px;
+            height: 300px;
+            padding: 20%;
+        }
 }
 
 @keyframes pulse {
@@ -169,6 +193,29 @@ h1:nth-of-type(2) {
     background-position-y: 70%;
     transform: scale(0);
     transition: transform var(--animTime) ease-in-out;
+    @media screen and (max-width: 800px) {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+        height: 110dvh;
+        background-position-x: 100%;
+        animation: moveX 24s linear infinite;
+    }
+}
+
+@keyframes moveX {
+	0% {
+	    background-position-x: 0%;
+	}
+	50% {
+	    background-position-x: 100%;
+	}
+	100% {
+	    background-position-x: 0%;
+	}
 }
 
 #poster.revealed {
